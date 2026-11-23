@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A remote usability test for the first Mzansi Music Atlas network and entry flow."
+    />
+    <title>Mzansi Music Atlas — Structure Test</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <a class="wordmark" href="#" data-action="restart" aria-label="Mzansi Music Atlas test home">
+        <span class="wordmark-mark" aria-hidden="true">M</span>
+        <span>
+          <strong>Mzansi Music Atlas</strong>
+          <small>Structure test · v0.1</small>
+        </span>
+      </a>
+      <p class="build-note">Early prototype — content and visual design are not final</p>
+    </header>
+
+    <main id="main-content">
+      <section class="intro-screen" id="intro-screen" aria-labelledby="intro-title">
+        <div class="intro-copy">
+          <p class="eyebrow">Remote usability test · about 10 minutes</p>
+          <h1 id="intro-title">Can you follow the history without already knowing the map?</h1>
+          <p class="intro-lede">
+            This prototype explores one route through South African hip-hop history: from Boyz N Bucks
+            and the original 2013 “Amantombazane” to “Caracara” and Cashtime Life.
+          </p>
+
+          <div class="test-principles" aria-label="What to expect">
+            <article>
+              <span>01</span>
+              <h2>Use it naturally</h2>
+              <p>There are no trick questions. If something is confusing, that is useful evidence.</p>
+            </article>
+            <article>
+              <span>02</span>
+              <h2>Say what you see</h2>
+              <p>Short, honest answers are better than trying to give the “correct” response.</p>
+            </article>
+            <article>
+              <span>03</span>
+              <h2>Your answers stay here</h2>
+              <p>Nothing is uploaded. At the end, copy or download your answers and send them back.</p>
+            </article>
+          </div>
+        </div>
+
+        <aside class="start-card" aria-labelledby="start-title">
+          <p class="status-chip">5 tasks</p>
+          <h2 id="start-title">Before you begin</h2>
+          <label for="tester-alias">Name or alias <span>(optional)</span></label>
+          <input id="tester-alias" name="tester-alias" autocomplete="off" maxlength="40" />
+          <label for="familiarity">How familiar are you with this scene?</label>
+          <select id="familiarity" name="familiarity">
+            <option value="">Choose one</option>
+            <option>I know this history very well</option>
+            <option>I know some of the artists and songs</option>
+            <option>I am mostly new to it</option>
+          </select>
+          <button class="primary-button" type="button" data-action="begin-test">Begin the test</button>
+          <p class="privacy-note">No sign-in, analytics, cookies or automatic submission.</p>
+        </aside>
+      </section>
+
+      <section class="test-screen" id="test-screen" hidden aria-label="Atlas usability test">
+        <aside class="task-rail" id="task-rail" aria-label="Test tasks">
+          <div class="task-rail-header">
+            <div>
+              <p class="eyebrow">Test progress</p>
+              <strong id="progress-label">Task 1 of 5</strong>
+            </div>
+            <button
+              class="icon-button task-rail-close"
+              type="button"
+              data-action="toggle-tasks"
+              aria-label="Close task panel"
+            >
+              ×
+            </button>
+          </div>
+          <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
+
+          <ol class="task-list" id="task-list"></ol>
+
+          <div class="task-card" id="task-card">
+            <p class="task-number" id="task-number"></p>
+            <h2 id="task-title"></h2>
+            <p id="task-prompt"></p>
+            <label class="response-label" for="task-response">Your answer</label>
+            <textarea
+              id="task-response"
+              rows="5"
+              placeholder="Write what you noticed…"
+            ></textarea>
+            <div class="task-actions">
+              <button class="secondary-button" type="button" data-action="previous-task">Previous</button>
+              <button class="primary-button" type="button" data-action="next-task">Save &amp; next</button>
+            </div>
+          </div>
+        </aside>
+
+        <div class="prototype-shell">
+          <div class="prototype-toolbar">
+            <button class="task-toggle" type="button" data-action="toggle-tasks" aria-expanded="true">
+              <span aria-hidden="true">☰</span>
+              Test tasks
+            </button>
+            <div class="prototype-identity" aria-label="Current Atlas scope">
+              <strong>2013–2017 SA hip-hop</strong>
+              <span>Opening route</span>
+            </div>
+            <button class="text-button" type="button" data-action="finish-test">Finish test</button>
+          </div>
+
+          <section class="network-screen" id="network-screen" aria-labelledby="network-title">
+            <div class="screen-heading">
+              <div>
+                <p class="eyebrow">Network view</p>
+                <h1 id="network-title">A route through two connected scenes</h1>
+              </div>
+              <p class="screen-intro">
+                Select any point to inspect its full Atlas entry. Dashed relationships still need stronger evidence.
+              </p>
+            </div>
+
+            <div class="network-meta" aria-label="Network key">
+              <span><i class="key-swatch key-person"></i> Person</span>
+              <span><i class="key-swatch key-work"></i> Work</span>
+              <span><i class="key-swatch key-group"></i> Collective or label</span>
+              <span><i class="key-line key-line-solid"></i> Documented route</span>
+              <span><i class="key-line key-line-dashed"></i> Context under review</span>
+            </div>
+
+            <div class="network-scroll" id="network-scroll" tabindex="0" aria-label="Scrollable Atlas network">
+              <div class="network-canvas" id="network-canvas">
+                <svg class="network-lines" viewBox="0 0 1200 680" aria-hidden="true">
+                  <path class="edge edge-main" d="M175 330 C230 330 235 190 305 190" />
+                  <path class="edge edge-main" d="M175 330 C230 330 235 420 305 420" />
+                  <path class="edge edge-main" d="M405 190 C480 190 465 310 540 310" />
+                  <path class="edge edge-main" d="M405 420 C480 420 465 310 540 310" />
+                  <path class="edge edge-main" d="M650 310 C710 310 690 235 760 235" />
+                  <path class="edge edge-main" d="M850 235 C905 235 890 330 950 330" />
+                  <path class="edge edge-main" d="M1045 330 C1090 330 1080 210 1130 210" />
+                  <path class="edge edge-main" d="M1045 330 C1090 330 1080 455 1130 455" />
+                  <path class="edge edge-context" d="M175 330 C230 330 220 555 305 555" />
+                  <path class="edge edge-context" d="M175 330 C290 330 360 590 500 590" />
+                  <path class="edge edge-context" d="M175 330 C350 330 550 565 710 565" />
+                  <path class="edge edge-context" d="M175 330 C320 330 585 85 710 85" />
+                </svg>
+
+                <p class="scene-label scene-label-left">Boyz N Bucks opening</p>
+                <p class="scene-label scene-label-right">Cashtime satellite</p>
+
+                <button class="network-node node-group node-boyz" type="button" data-entry="boyz-n-bucks">
+                  <span>Boyz N Bucks</span><small>collective context</small>
+                </button>
+                <button class="network-node node-person node-riky" type="button" data-entry="riky-rick">
+                  <span>Riky Rick</span><small>artist</small>
+                </button>
+                <button class="network-node node-person node-koolkat" type="button" data-entry="okmalumkoolkat">
+                  <span>Okmalumkoolkat</span><small>artist</small>
+                </button>
+                <button class="network-node node-work node-amantombazane is-start" type="button" data-entry="amantombazane">
+                  <em>Suggested starting point</em><span>Amantombazane</span><small>original song · 2013</small>
+                </button>
+                <button class="network-node node-work node-remix" type="button" data-entry="amantombazane-remix">
+                  <span>Amantombazane</span><small>remix</small>
+                </button>
+                <button class="network-node node-person node-kidx" type="button" data-entry="kid-x">
+                  <span>Kid X</span><small>bridge artist</small>
+                </button>
+                <button class="network-node node-work node-caracara" type="button" data-entry="caracara">
+                  <span>Caracara</span><small>song</small>
+                </button>
+                <button class="network-node node-person node-ko" type="button" data-entry="ko">
+                  <span>K.O</span><small>artist</small>
+                </button>
+                <button class="network-node node-group node-cashtime" type="button" data-entry="cashtime-life">
+                  <span>Cashtime Life</span><small>scene context</small>
+                </button>
+
+                <button class="network-node node-person node-stilo context-node" type="button" data-entry="stilo-magolide">
+                  <span>Stilo Magolide</span><small>context under review</small>
+                </button>
+                <button class="network-node node-person node-usanele context-node" type="button" data-entry="usanele">
+                  <span>uSanele</span><small>candidate video cast</small>
+                </button>
+                <button class="network-node node-person node-mkay context-node" type="button" data-entry="mkay-frash">
+                  <span>Mkay Frash</span><small>candidate video cast</small>
+                </button>
+                <button class="network-node node-person node-doowap context-node" type="button" data-entry="dj-doowap">
+                  <span>DJ Doowap</span><small>later touring association</small>
+                </button>
+              </div>
+            </div>
+            <p class="network-instruction">Drag the lower scrollbar on small screens. Select a node to open it.</p>
+          </section>
+
+          <section class="entry-screen" id="entry-screen" hidden aria-labelledby="entry-title">
+            <div class="entry-topbar">
+              <button class="back-button" type="button" data-action="back-to-network">
+                <span aria-hidden="true">←</span> Back to saved network view
+              </button>
+              <p id="network-context">Network context</p>
+            </div>
+
+            <div class="entry-header">
+              <div>
+                <p class="eyebrow" id="entry-type">Atlas entry</p>
+                <h1 id="entry-title" tabindex="-1"></h1>
+                <p class="entry-byline" id="entry-byline"></p>
+              </div>
+              <div class="evidence-state" id="entry-state"></div>
+            </div>
+
+            <div class="record-switch" id="record-switch" hidden aria-label="Linked Amantombazane records">
+              <span>Viewing</span>
+              <button type="button" data-record="amantombazane">Song record</button>
+              <button type="button" data-record="amantombazane-video">Video record</button>
+            </div>
+
+            <div class="entry-layout">
+              <aside class="entry-summary" aria-label="Entry summary">
+                <div class="entry-portrait" id="entry-monogram" aria-hidden="true"></div>
+                <dl class="fact-list" id="fact-list"></dl>
+              </aside>
+
+              <div class="entry-main">
+                <nav class="entry-tabs" aria-label="Entry sections">
+                  <button type="button" data-tab="overview" aria-selected="true">Overview</button>
+                  <button type="button" data-tab="credits" aria-selected="false">Credits &amp; metadata</button>
+                  <button type="button" data-tab="evidence" aria-selected="false">Evidence</button>
+                  <button type="button" data-tab="connections" aria-selected="false">Connections</button>
+                </nav>
+
+                <section class="entry-panel" data-panel="overview">
+                  <h2>Why this entry matters</h2>
+                  <p class="overview-copy" id="overview-copy"></p>
+                  <div class="interpretation-note">
+                    <p class="eyebrow">Atlas reading</p>
+                    <p id="interpretation-copy"></p>
+                  </div>
+                  <h3>Connected entries</h3>
+                  <div class="connection-grid" id="overview-connections"></div>
+                </section>
+
+                <section class="entry-panel" data-panel="credits" hidden>
+                  <div class="section-heading-row">
+                    <div>
+                      <h2>Credits &amp; metadata</h2>
+                      <p>Unknown fields stay visible as research tasks instead of being guessed.</p>
+                    </div>
+                    <span class="status-chip">Field-level status</span>
+                  </div>
+                  <div class="credit-list" id="credit-list"></div>
+                </section>
+
+                <section class="entry-panel" data-panel="evidence" hidden>
+                  <div class="section-heading-row">
+                    <div>
+                      <h2>Evidence</h2>
+                      <p>Sources support individual claims. A source can be direct without answering every question.</p>
+                    </div>
+                  </div>
+                  <div class="source-list" id="source-list"></div>
+                </section>
+
+                <section class="entry-panel" data-panel="connections" hidden>
+                  <div class="section-heading-row">
+                    <div>
+                      <h2>Connections</h2>
+                      <p>Each relationship states what kind of connection is being claimed.</p>
+                    </div>
+                  </div>
+                  <div class="connection-list" id="connection-list"></div>
+                </section>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="results-screen" id="results-screen" hidden aria-labelledby="results-title">
+        <div class="results-copy">
+          <p class="eyebrow">Final reflection</p>
+          <h1 id="results-title" tabindex="-1">What should the Atlas keep, change or explain?</h1>
+          <p>
+            These last questions matter more than being polite. The prototype is supposed to expose weak ideas early.
+          </p>
+
+          <div class="final-question">
+            <label for="confidence-score">How confident did you feel moving through the Atlas?</label>
+            <div class="score-row" id="confidence-score" role="radiogroup" aria-label="Navigation confidence from 1 to 5">
+              <label><input type="radio" name="confidence" value="1" /><span>1</span><small>Lost</small></label>
+              <label><input type="radio" name="confidence" value="2" /><span>2</span><small></small></label>
+              <label><input type="radio" name="confidence" value="3" /><span>3</span><small>Mixed</small></label>
+              <label><input type="radio" name="confidence" value="4" /><span>4</span><small></small></label>
+              <label><input type="radio" name="confidence" value="5" /><span>5</span><small>Clear</small></label>
+            </div>
+          </div>
+
+          <label for="best-part">What made the most sense?</label>
+          <textarea id="best-part" rows="3"></textarea>
+          <label for="confusing-part">What was confusing, missing or misleading?</label>
+          <textarea id="confusing-part" rows="3"></textarea>
+          <label for="return-reason">What would make you return to an Atlas like this?</label>
+          <textarea id="return-reason" rows="3"></textarea>
+        </div>
+
+        <aside class="export-card">
+          <p class="status-chip">No automatic submission</p>
+          <h2>Send your answers back</h2>
+          <p>
+            Copy the complete response or download it as a text file, then send it to the person who shared this test.
+          </p>
+          <button class="primary-button" type="button" data-action="copy-results">Copy all answers</button>
+          <button class="secondary-button" type="button" data-action="download-results">Download .txt file</button>
+          <button class="text-button" type="button" data-action="return-to-test">Return to prototype</button>
+          <p class="export-status" id="export-status" role="status" aria-live="polite"></p>
+        </aside>
+      </section>
+    </main>
+
+    <dialog class="contribution-dialog" id="contribution-dialog" aria-labelledby="contribution-title">
+      <form method="dialog" id="contribution-form">
+        <div class="dialog-header">
+          <div>
+            <p class="eyebrow">Prototype contribution</p>
+            <h2 id="contribution-title">Suggest evidence for this field</h2>
+          </div>
+          <button class="icon-button" type="submit" value="cancel" aria-label="Close contribution form">×</button>
+        </div>
+        <p id="contribution-field"></p>
+        <label for="contribution-note">What should this field say?</label>
+        <textarea id="contribution-note" rows="3"></textarea>
+        <label for="contribution-url">Source link <span>(optional for this test)</span></label>
+        <input id="contribution-url" type="url" placeholder="https://…" />
+        <p class="privacy-note">This test records the suggestion only in your local response. It is not submitted.</p>
+        <div class="dialog-actions">
+          <button class="secondary-button" type="submit" value="cancel">Cancel</button>
+          <button class="primary-button" type="button" data-action="save-contribution">Save to my test response</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
