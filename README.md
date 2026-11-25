@@ -32,9 +32,10 @@ Then open `http://localhost:8000`.
 ├── app.js                  Test state, Atlas data and interactions
 ├── .nojekyll               Serve files directly on GitHub Pages
 └── docs/
-    ├── remote-test-guide.md Research plan and success criteria
-    ├── response-log.md      Blank synthesis table
-    └── share-message.md     Copy-paste invitation for participants
+    ├── first-round-findings.md  First usability synthesis and recommendations
+    ├── remote-test-guide.md     Research plan and success criteria
+    ├── response-log.md          Anonymized result scorecard and patterns
+    └── share-message.md         Copy-paste invitation for participants
 ```
 
 ## Research-data warning
@@ -51,4 +52,3 @@ In particular:
 ## Publishing
 
 The site is designed for GitHub Pages with the `main` branch and repository root as the publishing source. No build workflow is required.
-
