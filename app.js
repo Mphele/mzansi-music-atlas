@@ -533,7 +533,7 @@ const state = {
   contributions: [],
   currentEntry: null,
   lastNetworkEntry: null,
-  networkScroll: { left: 0, top: 0 },
+  networkScrollTop: 0,
   startedAt: null,
 };
 
@@ -551,7 +551,7 @@ const elements = {
   progressBar: document.querySelector("#progress-bar"),
   network: document.querySelector("#network-screen"),
   entry: document.querySelector("#entry-screen"),
-  networkScroll: document.querySelector("#network-scroll"),
+  networkRoute: document.querySelector("#network-route"),
   contributionDialog: document.querySelector("#contribution-dialog"),
   toast: document.querySelector("#toast"),
 };
@@ -771,10 +771,7 @@ function renderEntry(entryId) {
 function openEntry(entryId, fromNetwork = false) {
   if (!entries[entryId]) return;
   if (fromNetwork) {
-    state.networkScroll = {
-      left: elements.networkScroll.scrollLeft,
-      top: elements.networkScroll.scrollTop,
-    };
+    state.networkScrollTop = elements.network.scrollTop;
     state.lastNetworkEntry = entryId;
   }
   renderEntry(entryId);
@@ -788,15 +785,25 @@ function backToNetwork() {
   elements.entry.hidden = true;
   elements.network.hidden = false;
   requestAnimationFrame(() => {
-    elements.networkScroll.scrollTo(state.networkScroll);
-    document.querySelectorAll(".network-node").forEach((node) => node.classList.remove("is-return-target"));
+    elements.network.scrollTop = state.networkScrollTop;
+    elements.network.querySelectorAll(".network-node").forEach((node) => node.classList.remove("is-return-target"));
     const target = state.lastNetworkEntry
-      ? document.querySelector(`[data-entry="${state.lastNetworkEntry}"]`)
+      ? elements.network.querySelector(`[data-entry="${state.lastNetworkEntry}"]`)
       : null;
     if (target) {
       target.classList.add("is-return-target");
       target.focus({ preventScroll: true });
     }
+  });
+}
+
+function toggleMapRoute(button) {
+  const expanded = button.getAttribute("aria-expanded") !== "true";
+  button.setAttribute("aria-expanded", String(expanded));
+  button.textContent = expanded ? "Show nearby connections" : "Show the full route";
+  elements.networkRoute.dataset.expanded = String(expanded);
+  elements.networkRoute.querySelectorAll("[data-full-route]").forEach((stop) => {
+    stop.hidden = !expanded;
   });
 }
 
@@ -976,6 +983,7 @@ document.addEventListener("click", (event) => {
   const action = actionElement.dataset.action;
   if (action === "begin-test") beginTest();
   if (action === "toggle-tasks") toggleTasks();
+  if (action === "toggle-map-route") toggleMapRoute(actionElement);
   if (action === "back-to-network") backToNetwork();
   if (action === "previous-task") renderTask(state.currentTask - 1);
   if (action === "next-task") {

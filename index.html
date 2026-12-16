@@ -123,87 +123,50 @@
 
           <section class="network-screen" id="network-screen" aria-labelledby="network-title">
             <div class="screen-heading">
-              <div>
-                <p class="eyebrow">Network view</p>
-                <h1 id="network-title">A route through two connected scenes</h1>
-              </div>
-              <p class="screen-intro">
-                Select any point to inspect its full Atlas entry. Dashed relationships still need stronger evidence.
-              </p>
+              <h1 id="network-title">Around the original song</h1>
+            </div>
+            <p class="screen-intro">
+              Select a node to open its Atlas entry. A dashed connection still needs a source.
+            </p>
+
+            <div class="network-map">
+              <ol class="network-route" id="network-route" role="list" aria-label="Connections through the original Amantombazane" data-expanded="false">
+                <li class="route-stop">
+                  <button class="network-node node-song is-start" type="button" data-entry="amantombazane">
+                    <span>Amantombazane</span>
+                    <small>Start here · Original song · 2013</small>
+                  </button>
+                </li>
+                <li class="route-stop">
+                  <span class="route-edge route-version"><span>Remix</span></span>
+                  <button class="network-node node-song" type="button" data-entry="amantombazane-remix">
+                    <span>Amantombazane remix</span>
+                    <small>Remix</small>
+                  </button>
+                </li>
+                <li class="route-stop" data-full-route hidden>
+                  <span class="route-edge route-performance needs-source">
+                    <span>Remix appearance <small>Source to attach</small></span>
+                  </span>
+                  <button class="network-node node-artist" type="button" data-entry="kid-x">
+                    <span>Kid X</span>
+                    <small>Artist</small>
+                  </button>
+                </li>
+                <li class="route-stop" data-full-route hidden>
+                  <span class="route-edge route-performance"><span>Feature credit</span></span>
+                  <button class="network-node node-song" type="button" data-entry="caracara">
+                    <span>Caracara</span>
+                    <small>Song</small>
+                  </button>
+                </li>
+              </ol>
             </div>
 
-            <div class="network-meta" aria-label="Network key">
-              <span><i class="key-swatch key-person"></i> Person</span>
-              <span><i class="key-swatch key-work"></i> Work</span>
-              <span><i class="key-swatch key-group"></i> Collective or label</span>
-              <span><i class="key-line key-line-solid"></i> Documented route</span>
-              <span><i class="key-line key-line-dashed"></i> Context under review</span>
-            </div>
-
-            <div class="network-scroll" id="network-scroll" tabindex="0" aria-label="Scrollable Atlas network">
-              <div class="network-canvas" id="network-canvas">
-                <svg class="network-lines" viewBox="0 0 1200 680" aria-hidden="true">
-                  <path class="edge edge-main" d="M175 330 C230 330 235 190 305 190" />
-                  <path class="edge edge-main" d="M175 330 C230 330 235 420 305 420" />
-                  <path class="edge edge-main" d="M405 190 C480 190 465 310 540 310" />
-                  <path class="edge edge-main" d="M405 420 C480 420 465 310 540 310" />
-                  <path class="edge edge-main" d="M650 310 C710 310 690 235 760 235" />
-                  <path class="edge edge-main" d="M850 235 C905 235 890 330 950 330" />
-                  <path class="edge edge-main" d="M1045 330 C1090 330 1080 210 1130 210" />
-                  <path class="edge edge-main" d="M1134 244 C1134 310 1134 350 1134 415" />
-                  <path class="edge edge-main" d="M1080 452 C1040 452 1065 565 1048 565" />
-                  <path class="edge edge-context" d="M175 330 C230 330 220 555 305 555" />
-                  <path class="edge edge-context" d="M175 330 C290 330 360 590 500 590" />
-                  <path class="edge edge-context" d="M175 330 C350 330 550 565 710 565" />
-                  <path class="edge edge-context" d="M175 330 C320 330 585 85 710 85" />
-                </svg>
-
-                <p class="scene-label scene-label-left">Boyz N Bucks opening</p>
-                <p class="scene-label scene-label-right">Cashtime satellite</p>
-
-                <button class="network-node node-group node-boyz" type="button" data-entry="boyz-n-bucks">
-                  <span>Boyz N Bucks</span><small>collective context</small>
-                </button>
-                <button class="network-node node-person node-riky" type="button" data-entry="riky-rick">
-                  <span>Riky Rick</span><small>artist</small>
-                </button>
-                <button class="network-node node-person node-koolkat" type="button" data-entry="okmalumkoolkat">
-                  <span>Okmalumkoolkat</span><small>artist</small>
-                </button>
-                <button class="network-node node-work node-amantombazane is-start" type="button" data-entry="amantombazane">
-                  <em>Suggested starting point</em><span>Amantombazane</span><small>original song · 2013</small>
-                </button>
-                <button class="network-node node-work node-remix" type="button" data-entry="amantombazane-remix">
-                  <span>Amantombazane</span><small>remix</small>
-                </button>
-                <button class="network-node node-person node-kidx" type="button" data-entry="kid-x">
-                  <span>Kid X</span><small>bridge artist</small>
-                </button>
-                <button class="network-node node-work node-caracara" type="button" data-entry="caracara">
-                  <span>Caracara</span><small>song</small>
-                </button>
-                <button class="network-node node-person node-ko" type="button" data-entry="ko">
-                  <span>K.O</span><small>artist</small>
-                </button>
-                <button class="network-node node-group node-cashtime" type="button" data-entry="cashtime-life">
-                  <span>Cashtime Life</span><small>scene context</small>
-                </button>
-
-                <button class="network-node node-person node-stilo context-node" type="button" data-entry="stilo-magolide">
-                  <span>Stilo Magolide</span><small>context under review</small>
-                </button>
-                <button class="network-node node-person node-usanele context-node" type="button" data-entry="usanele">
-                  <span>uSanele</span><small>candidate video cast</small>
-                </button>
-                <button class="network-node node-person node-mkay context-node" type="button" data-entry="mkay-frash">
-                  <span>Mkay Frash</span><small>candidate video cast</small>
-                </button>
-                <button class="network-node node-person node-doowap context-node" type="button" data-entry="dj-doowap">
-                  <span>DJ Doowap</span><small>later touring association</small>
-                </button>
-              </div>
-            </div>
-            <p class="network-instruction">Drag the lower scrollbar on small screens. Select a node to open it.</p>
+            <button class="secondary-button route-toggle" type="button"
+              data-action="toggle-map-route" aria-controls="network-route" aria-expanded="false">
+              Show the full route
+            </button>
           </section>
 
           <section class="entry-screen" id="entry-screen" hidden aria-labelledby="entry-title">
