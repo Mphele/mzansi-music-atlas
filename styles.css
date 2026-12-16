@@ -586,6 +586,7 @@ button:disabled {
 .network-route {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  align-items: start;
   gap: 8px;
   margin: 0;
   padding: 0;
@@ -627,6 +628,58 @@ button:disabled {
 .node-song { background: var(--route-record); }
 .node-artist { background: var(--route-person); }
 .node-scene { background: var(--route-scene); }
+
+.route-cluster {
+  display: grid;
+  min-width: 0;
+}
+
+.route-branches {
+  display: grid;
+  justify-items: start;
+  min-width: 0;
+  margin: 0 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.route-branches li {
+  position: relative;
+  max-width: 100%;
+  min-width: 0;
+  padding: 7px 0 0 13px;
+}
+
+.route-branches li::before,
+.route-branches li::after {
+  position: absolute;
+  left: 0;
+  pointer-events: none;
+  content: "";
+}
+
+.route-branches li::before {
+  inset-block: 0;
+  border-left: 1px solid var(--line-strong);
+}
+
+.route-branches li:last-child::before {
+  bottom: calc(50% - 3.5px);
+}
+
+.route-branches li::after {
+  top: calc(50% + 3.5px);
+  width: 13px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.route-branches .network-node {
+  min-height: 44px;
+  padding: 6px 8px;
+}
+
+.route-branches .network-node span { font-size: 14px; }
+.route-branches .network-node small { font-size: 12px; }
 
 .network-node.is-start {
   border: 2px solid var(--accent);
@@ -671,15 +724,15 @@ button:disabled {
   margin-top: 12px;
 }
 
-@container atlas-map (min-width: 660px) {
+@container atlas-map (min-width: 770px) {
   .network-route {
     grid-template-columns: minmax(0, 1fr) minmax(70px, .52fr) minmax(0, 1fr);
   }
 
   .network-route[data-expanded="true"] {
     grid-template-columns:
-      minmax(0, 1fr) minmax(70px, .52fr) minmax(0, 1fr)
-      minmax(70px, .52fr) minmax(0, .78fr) minmax(70px, .52fr) minmax(0, 1fr);
+      minmax(164px, 1fr) minmax(60px, .42fr) minmax(150px, 1fr)
+      minmax(60px, .42fr) minmax(92px, .7fr) minmax(60px, .42fr) minmax(132px, .85fr);
   }
 
   .route-edge {

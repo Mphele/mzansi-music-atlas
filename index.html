@@ -132,10 +132,26 @@
             <div class="network-map">
               <ol class="network-route" id="network-route" role="list" aria-label="Connections through the original Amantombazane" data-expanded="false">
                 <li class="route-stop">
-                  <button class="network-node node-song is-start" type="button" data-entry="amantombazane">
-                    <span>Amantombazane</span>
-                    <small>Start here · Original song · 2013</small>
-                  </button>
+                  <div class="route-cluster">
+                    <button class="network-node node-song is-start" type="button" data-entry="amantombazane">
+                      <span>Amantombazane</span>
+                      <small>Start here · Original song · 2013</small>
+                    </button>
+                    <ul class="route-branches" role="list" aria-label="Branches from the original Amantombazane">
+                      <li>
+                        <button class="network-node node-artist" type="button" data-entry="riky-rick">
+                          <span>Riky Rick</span>
+                          <small>Lead artist</small>
+                        </button>
+                      </li>
+                      <li>
+                        <button class="network-node node-artist" type="button" data-entry="okmalumkoolkat">
+                          <span>Okmalumkoolkat</span>
+                          <small>Featured artist</small>
+                        </button>
+                      </li>
+                    </ul>
+                  </div>
                 </li>
                 <li class="route-stop">
                   <span class="route-edge route-version"><span>Remix</span></span>
@@ -155,10 +171,26 @@
                 </li>
                 <li class="route-stop" data-full-route hidden>
                   <span class="route-edge route-performance"><span>Feature credit</span></span>
-                  <button class="network-node node-song" type="button" data-entry="caracara">
-                    <span>Caracara</span>
-                    <small>Song</small>
-                  </button>
+                  <div class="route-cluster">
+                    <button class="network-node node-song" type="button" data-entry="caracara">
+                      <span>Caracara</span>
+                      <small>Song</small>
+                    </button>
+                    <ul class="route-branches" role="list" aria-label="Branches from Caracara">
+                      <li>
+                        <button class="network-node node-artist" type="button" data-entry="ko">
+                          <span>K.O</span>
+                          <small>Lead artist</small>
+                        </button>
+                      </li>
+                      <li>
+                        <button class="network-node node-scene" type="button" data-entry="cashtime-life">
+                          <span>Cashtime Life</span>
+                          <small>Scene context</small>
+                        </button>
+                      </li>
+                    </ul>
+                  </div>
                 </li>
               </ol>
             </div>
