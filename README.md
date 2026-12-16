@@ -2,11 +2,14 @@
 
 **Live website:** [mphele.github.io/mzansi-music-atlas](https://mphele.github.io/mzansi-music-atlas/)
 
+To try the updated map, choose **Begin the test** on the live site, then **Show the full route** to explore past the original song.
+
 Mzansi Music Atlas is a preservation-first way to explore South African music history through people, works, scenes and evidence-backed relationships.
 
-This repository currently contains the first remote usability test. It is intentionally a narrow, low-fidelity slice rather than the final product:
+The current prototype builds on the first remote usability test and covers a small slice of South African hip-hop history:
 
-- main route: Boyz N Bucks → Riky Rick and Okmalumkoolkat → original “Amantombazane” → remix → Kid X → “Caracara” → K.O / Cashtime Life;
+- the map opens around the original “Amantombazane,” with Riky Rick and Okmalumkoolkat branching from the song and Boyz N Bucks available through the entry;
+- the full route follows the remix and Kid X to “Caracara,” where K.O and Cashtime Life branch from the song;
 - network-first exploration with full Atlas entries on selection;
 - separate records for a song and its music video;
 - field-level evidence states and a prototype source-contribution flow;
