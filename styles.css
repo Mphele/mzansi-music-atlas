@@ -823,6 +823,31 @@ button:disabled {
   background: var(--ink);
 }
 
+.entry-video {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 0 24px;
+}
+
+.entry-video iframe {
+  display: block;
+  width: 100%;
+  min-height: 200px;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: var(--ink);
+}
+
+.entry-video figcaption {
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.entry-video a {
+  color: var(--ink-soft);
+  text-underline-offset: 3px;
+}
+
 .entry-layout {
   display: grid;
   grid-template-columns: 260px minmax(0, 1fr);

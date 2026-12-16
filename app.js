@@ -551,6 +551,9 @@ const elements = {
   progressBar: document.querySelector("#progress-bar"),
   network: document.querySelector("#network-screen"),
   entry: document.querySelector("#entry-screen"),
+  entryVideo: document.querySelector("#entry-video"),
+  entryVideoPlayer: document.querySelector("#entry-video-player"),
+  entryVideoTemplate: document.querySelector("#amantombazane-player-template"),
   networkRoute: document.querySelector("#network-route"),
   contributionDialog: document.querySelector("#contribution-dialog"),
   toast: document.querySelector("#toast"),
@@ -585,6 +588,7 @@ function showScreen(name) {
   elements.intro.hidden = name !== "intro";
   elements.test.hidden = name !== "test";
   elements.results.hidden = name !== "results";
+  syncEntryVideo();
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
@@ -768,6 +772,17 @@ function renderEntry(entryId) {
   setEntryTab("overview");
 }
 
+function syncEntryVideo() {
+  const visible = state.currentEntry === "amantombazane-video" &&
+    !elements.test.hidden && !elements.entry.hidden;
+  elements.entryVideo.hidden = !visible;
+  if (!visible) {
+    elements.entryVideoPlayer.replaceChildren();
+  } else if (!elements.entryVideoPlayer.firstElementChild) {
+    elements.entryVideoPlayer.append(elements.entryVideoTemplate.content.cloneNode(true));
+  }
+}
+
 function openEntry(entryId, fromNetwork = false) {
   if (!entries[entryId]) return;
   if (fromNetwork) {
@@ -777,6 +792,7 @@ function openEntry(entryId, fromNetwork = false) {
   renderEntry(entryId);
   elements.network.hidden = true;
   elements.entry.hidden = false;
+  syncEntryVideo();
   elements.entry.scrollTop = 0;
   document.querySelector("#entry-title").focus?.({ preventScroll: true });
 }
@@ -784,6 +800,7 @@ function openEntry(entryId, fromNetwork = false) {
 function backToNetwork() {
   elements.entry.hidden = true;
   elements.network.hidden = false;
+  syncEntryVideo();
   requestAnimationFrame(() => {
     elements.network.scrollTop = state.networkScrollTop;
     elements.network.querySelectorAll(".network-node").forEach((node) => node.classList.remove("is-return-target"));
@@ -819,9 +836,9 @@ function setEntryTab(tabName) {
 function beginTest() {
   state.startedAt ||= new Date().toISOString();
   saveState();
-  showScreen("test");
   elements.network.hidden = false;
   elements.entry.hidden = true;
+  showScreen("test");
   renderTask(state.currentTask, false);
   document.querySelector('[data-action="toggle-tasks"]').focus();
 }

@@ -67,7 +67,7 @@
             <option>I am mostly new to it</option>
           </select>
           <button class="primary-button" type="button" data-action="begin-test">Begin the test</button>
-          <p class="privacy-note">No sign-in, analytics, cookies or automatic submission.</p>
+          <p class="privacy-note">No sign-in, Atlas analytics or automatic response submission.</p>
         </aside>
       </section>
 
@@ -221,8 +221,24 @@
             <div class="record-switch" id="record-switch" hidden aria-label="Linked Amantombazane records">
               <span>Viewing</span>
               <button type="button" data-record="amantombazane">Song record</button>
-              <button type="button" data-record="amantombazane-video">Video record</button>
+              <button type="button" data-record="amantombazane-video">Music video record</button>
             </div>
+
+            <figure class="entry-video" id="entry-video" hidden>
+              <div id="entry-video-player"></div>
+              <figcaption>
+                <a href="https://www.youtube.com/watch?v=9r3-uTy4zBE" target="_blank" rel="noopener noreferrer">Official upload on YouTube</a>
+              </figcaption>
+              <template id="amantombazane-player-template">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/9r3-uTy4zBE?playsinline=1"
+                  title="Amantombazane official music video"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="encrypted-media; picture-in-picture"
+                  allowfullscreen
+                ></iframe>
+              </template>
+            </figure>
 
             <div class="entry-layout">
               <aside class="entry-summary" aria-label="Entry summary">
